@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Product Studio | Jai Anjaneya</title>
+    <link rel="stylesheet" href="3d-management.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+        <div class="header-brand">
+            <div class="brand-icon">JA</div>
+            <div>
+                <h1>3D Product Studio</h1>
+                <p>JAI ANJANEYA – BUILDING MATERIALS</p>
+            </div>
+        </div>
+
+        <a href="admin-dashboard.html" class="back-button">
+            ← Back to Dashboard
+        </a>
+    </header>
+
+    <main class="main-content">
+
+        <!-- WELCOME -->
+        <section class="welcome-section">
+            <h2>Welcome to 3D Product Studio 👋</h2>
+            <p>Create, manage and publish interactive 3D models of your products.</p>
+        </section>
+
+        <!-- STATS -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span>Total Models</span>
+                <h2 id="totalModels">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Published</span>
+                <h2 id="publishedModels">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Drafts</span>
+                <h2 id="draftModels">0</h2>
+            </div>
+        </section>
+
+        <!-- QUICK ACTIONS -->
+        <section class="creation-grid">
+
+            <div class="creation-card upload-card">
+                <div class="card-icon">📦</div>
+                <h3>Upload Existing 3D</h3>
+                <p>Already have a GLB model? Upload it directly.</p>
+                <button type="button" id="openUploadBtn">
+                    Upload Existing Model
+                </button>
+            </div>
+
+            <div class="creation-card photo-card">
+                <div class="card-icon">✨</div>
+                <h3>Create 3D from Photo</h3>
+                <p>Convert a product photo into a 3D model using AI.</p>
+
+                <a href="https://www.wesculpt.ai/aiFunction/3DStudio?workflow=round&from=aiFunction&entry=function_home_sidebar&industry=DefaultToolbox&branch=HdRepair&navItemId=HdRepair"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="photo-to-3d-button">
+                    Start AI 3D Creation
+                </a>
+            </div>
+
+            <div class="creation-card customizer-card">
+                <div class="card-icon">🏗️</div>
+                <h3>Compound Wall Calculator</h3>
+                <p>Estimate the number of wall panels and pillars.</p>
+                <button type="button" id="openCustomizerBtn">
+                    Open Wall Calculator
+                </button>
+            </div>
+
+        </section>
+
+        <!-- ADD PRODUCT WIZARD -->
+        <section class="form-section" id="modelFormSection">
+
+            <div class="section-header">
+                <h2 id="formHeading">Create a 3D Product</h2>
+                <p>Follow these simple steps to add a product to your website.</p>
+            </div>
+
+            <!-- STEP INDICATOR -->
+            <div class="wizard-steps" id="wizardSteps">
+                <div class="wizard-step active" data-step="1">
+                    <span>1</span>
+                    <small>Method</small>
+                </div>
+
+                <div class="wizard-step" data-step="2">
+                    <span>2</span>
+                    <small>Details</small>
+                </div>
+
+                <div class="wizard-step" data-step="3">
+                    <span>3</span>
+                    <small>Files</small>
+                </div>
+
+                <div class="wizard-step" data-step="4">
+                    <span>4</span>
+                    <small>Publish</small>
+                </div>
+            </div>
+
+            <form id="modelForm">
+
+                <!-- STEP 1 -->
+                <div class="wizard-panel active" data-panel="1">
+
+                    <h3>How do you want to create your 3D model?</h3>
+                    <p class="wizard-description">
+                        Choose one option below. Don't worry — you can change it later.
+                    </p>
+
+                    <div class="creation-choice-grid">
+
+                        <label class="creation-choice" id="photoChoice">
+                            <input type="radio" name="creationMethod"
+                                   value="photo" checked>
+
+                            <div class="choice-icon">📸</div>
+                            <h3>Create from Product Photo</h3>
+                            <p>
+                                Use AI to convert a product image into a 3D model.
+                            </p>
+
+                            <span class="choice-note">
+                                Recommended for beginners
+                            </span>
+                        </label>
+
+                        <label class="creation-choice" id="uploadChoice">
+                            <input type="radio" name="creationMethod"
+                                   value="upload">
+
+                            <div class="choice-icon">📁</div>
+                            <h3>Upload Existing 3D Model</h3>
+                            <p>
+                                Choose this if you already have a GLB file.
+                            </p>
+
+                            <span class="choice-note">
+                                For ready-made 3D models
+                            </span>
+                        </label>
+
+                    </div>
+
+                    <div class="wizard-actions">
+                        <span></span>
+                        <button type="button" class="wizard-next"
+                                data-next="2">
+                            Continue →
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- STEP 2 -->
+                <div class="wizard-panel" data-panel="2">
+
+                    <h3>Product Information</h3>
+                    <p class="wizard-description">
+                        Enter basic information about your product.
+                    </p>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="modelName">Product Name *</label>
+                            <input type="text" id="modelName"
+                                   placeholder="Example: 6 Inch Hollow Block"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="modelCategory">Category *</label>
+                            <select id="modelCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="Hollow Blocks">Hollow Blocks</option>
+                                <option value="Compound Walls">Compound Walls</option>
+                                <option value="Paver Blocks">Paver Blocks</option>
+                                <option value="Jalli">Jalli</option>
+                                <option value="Septic Tanks">Septic Tanks</option>
+                                <option value="Other Products">Other Products</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="modelSize">Size / Dimensions</label>
+                            <input type="text" id="modelSize"
+                                   placeholder="Example: 400 × 200 × 150 mm">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="modelColor">Colour</label>
+                            <input type="text" id="modelColor"
+                                   placeholder="Example: Cement Grey">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="modelDescription">Product Description</label>
+                            <textarea id="modelDescription" rows="4"
+                                      placeholder="Describe your product, features and usage..."></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="wizard-actions">
+                        <button type="button" class="wizard-back"
+                                data-back="1">
+                            ← Back
+                        </button>
+
+                        <button type="button" class="wizard-next"
+                                data-next="3">
+                            Continue →
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- STEP 3 -->
+                <div class="wizard-panel" data-panel="3">
+
+                    <h3>Upload Product Files</h3>
+                    <p class="wizard-description">
+                        Add the 3D model and product images. PDF is optional.
+                    </p>
+
+                    <div class="form-grid">
+
+                        <!-- GLB -->
+                        <div class="form-group full-width">
+                            <label for="modelFile">
+                                3D Model File (.GLB)
+                            </label>
+
+                            <input type="file" id="modelFile"
+                                   accept=".glb,model/gltf-binary">
+
+                            <small>
+                                Upload the 3D model downloaded from your AI tool.
+                            </small>
+                        </div>
+
+                        <!-- IMAGE -->
+                        <div class="form-group full-width">
+                            <label for="modelPhoto">
+                                Product Image (JPG / PNG)
+                            </label>
+
+                            <input type="file" id="modelPhoto"
+                                   accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+
+                            <small>
+                                Upload a clear product photo for the website.
+                            </small>
+                        </div>
+
+                        <!-- PDF -->
+                        <div class="form-group full-width">
+                            <label for="modelPDF">
+                                Product PDF (Optional)
+                            </label>
+
+                            <input type="file" id="modelPDF"
+                                   accept=".pdf,application/pdf">
+
+                            <small>
+                                Product catalogue, drawing or specification sheet.
+                            </small>
+                        </div>
+
+                    </div>
+
+                    <div class="upload-help-box">
+                        <strong>💡 Don't have a GLB file?</strong>
+                        <p>
+                            Use the "Create 3D from Photo" button above to generate
+                            a model using AI, then download it and upload it here.
+                        </p>
+                    </div>
+
+                    <div class="wizard-actions">
+                        <button type="button" class="wizard-back"
+                                data-back="2">
+                            ← Back
+                        </button>
+
+                        <button type="button" class="wizard-next"
+                                data-next="4">
+                            Review Product →
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- STEP 4 -->
+                <div class="wizard-panel" data-panel="4">
+
+                    <h3>Review & Save</h3>
+                    <p class="wizard-description">
+                        Check your product details before saving.
+                    </p>
+
+                    <div id="modelReviewSummary" class="review-summary">
+                        Your product information will appear here.
+                    </div>
+
+                    <div class="publish-info-box">
+                        <strong>📌 Publication</strong>
+                        <p>
+                            After saving, your product will be stored as a draft.
+                            You can check it and publish it to the customer website
+                            when you are ready.
+                        </p>
+                    </div>
+
+                    <div class="wizard-actions">
+                        <button type="button" class="wizard-back"
+                                data-back="3">
+                            ← Back
+                        </button>
+
+                        <button type="submit" id="saveModelBtn">
+                            💾 Save 3D Product
+                        </button>
+                    </div>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- MY PRODUCTS -->
+        <section class="models-section">
+
+            <div class="section-header">
+                <h2>My 3D Products</h2>
+                <p>Manage your models, edit details and publish products.</p>
+            </div>
+
+            <div class="filter-controls">
+
+                <input type="search" id="modelSearch"
+                       placeholder="🔍 Search product...">
+
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <option value="Hollow Blocks">Hollow Blocks</option>
+                    <option value="Compound Walls">Compound Walls</option>
+                    <option value="Paver Blocks">Paver Blocks</option>
+                    <option value="Jalli">Jalli</option>
+                    <option value="Septic Tanks">Septic Tanks</option>
+                    <option value="Other Products">Other Products</option>
+                </select>
+
+                <select id="statusFilter">
+                    <option value="">All Status</option>
+                    <option value="published">Published</option>
+                    <option value="draft">Draft</option>
+                </select>
+
+            </div>
+
+            <div id="modelsGrid" class="models-grid">
+                <p class="loading-message">Loading 3D products...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- WALL CALCULATOR MODAL -->
+<div class="modal" id="customizerModal">
+
+    <div class="modal-content">
+
+        <button type="button" class="modal-close"
+                id="closeCustomizer">×</button>
+
+        <h2>Compound Wall Calculator</h2>
+        <p>Calculate approximate wall panel and pillar requirements.</p>
+
+        <div class="customizer-form">
+
+            <label for="wallHeight">Wall Height</label>
+            <select id="wallHeight">
+                <option value="6">6 Feet</option>
+                <option value="8">8 Feet</option>
+                <option value="10">10 Feet</option>
+                <option value="12">12 Feet</option>
+            </select>
+
+            <label for="wallLength">Total Wall Length (Feet)</label>
+            <input type="number" id="wallLength"
+                   min="1" placeholder="Enter total wall length">
+
+            <label for="pillarSpacing">Pillar Spacing</label>
+            <select id="pillarSpacing">
+                <option value="8">8 Feet</option>
+                <option value="10">10 Feet</option>
+            </select>
+
+            <button type="button" id="calculateWallBtn">
+                Calculate Requirement
+            </button>
+
+            <div id="wallCalculationResult"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script type="module" src="3d-management.js"></script>
+
+</body>
+</html>

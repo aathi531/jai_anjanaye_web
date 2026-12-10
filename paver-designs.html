@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Paver Block Designs | Jai Anjaneya</title>
+
+    <link rel="stylesheet" href="paver-designs.css">
+</head>
+
+<body>
+
+<div class="paver-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">JA</div>
+
+            <div>
+                <h2>JAI ANJANEYA</h2>
+                <p>BUILDING MATERIALS</p>
+            </div>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="sidebar-menu">
+
+            <a href="admin-dashboard.html">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="products.html">
+                <span>＋</span> Add Products
+            </a>
+
+            <a href="compound-designs.html">
+                <span>▤</span> Compound Designs and Gallery
+            </a>
+
+            <a href="paver-designs.html" class="active">
+                <span>▧</span> Paver Block Designs and Gallery
+            </a>
+
+            <a href="#">
+                <span>🏗</span> Site Works with Manufacturing Units
+            </a>
+
+            <a href="#">
+                <span>◇</span> 3D Model Management
+            </a>
+
+            <div class="menu-label">BUSINESS</div>
+
+            <a href="#">
+                <span>▥</span> Reports
+            </a>
+
+            <a href="#">
+                <span>♧</span> Customer Enquiries
+            </a>
+
+            <a href="#">
+                <span>◉</span> WhatsApp CRM
+            </a>
+
+            <a href="#">
+                <span>⚙</span> Company Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="jai.html" class="logout-link">
+                ↪ Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="top-header">
+
+            <div>
+                <h1>Paver Block Designs</h1>
+
+                <p>
+                    Manage designs, sizes, colours and product gallery.
+                </p>
+            </div>
+
+            <div class="header-actions">
+
+                <button onclick="window.location.href='admin-dashboard.html'"
+                    class="dashboard-btn">
+
+                    ← Dashboard
+
+                </button>
+
+                <button onclick="window.open('jai.html','_blank')"
+                    class="website-btn">
+
+                    ↗ View Website
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- INTRO -->
+        <section class="welcome-card">
+
+            <div>
+                <span class="welcome-label">PRODUCT MANAGEMENT</span>
+
+                <h2>Paver Block Design Management</h2>
+
+                <p>
+                    Add and manage multiple paver block patterns,
+                    sizes, thicknesses, colours and images.
+                    All details can be updated in the future.
+                </p>
+            </div>
+
+            <div class="welcome-icon">🧱</div>
+
+        </section>
+
+
+        <!-- DESIGN FORM -->
+        <section class="form-card">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Add New Paver Design</h2>
+
+                    <p>
+                        Create a design with multiple sizes,
+                        colours and thickness options.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <form id="paverDesignForm">
+
+                <!-- DESIGN NAME -->
+                <div class="form-group">
+
+                    <label for="designName">
+                        Design Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="designName"
+                        placeholder="Example: Zigzag, I Shape, Uni Paver"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PATTERN -->
+                <div class="form-group">
+
+                    <label for="designPattern">
+                        Pattern / Shape
+                    </label>
+
+                    <input
+                        type="text"
+                        id="designPattern"
+                        placeholder="Example: Zigzag, Hexagon, Rectangle"
+                    >
+
+                </div>
+
+
+                <!-- SIZES -->
+                <div class="form-group">
+
+                    <label for="designSizes">
+                        Available Sizes
+                    </label>
+
+                    <textarea
+                        id="designSizes"
+                        placeholder="Enter multiple sizes separated by commas&#10;Example: 200 x 100 mm, 225 x 112 mm, 250 x 125 mm"
+                        rows="3"
+                    ></textarea>
+
+                    <small>
+                        Multiple sizes comma-separated-ஆக enter செய்யலாம்.
+                    </small>
+
+                </div>
+
+
+                <!-- THICKNESS -->
+                <div class="form-group">
+
+                    <label for="designThickness">
+                        Thickness Options
+                    </label>
+
+                    <textarea
+                        id="designThickness"
+                        placeholder="Example: 60 mm, 80 mm, 100 mm"
+                        rows="2"
+                    ></textarea>
+
+                </div>
+
+
+                <!-- COLOURS -->
+                <div class="form-group">
+
+                    <label for="designColours">
+                        Available Colours
+                    </label>
+
+                    <textarea
+                        id="designColours"
+                        placeholder="Example: Red, Grey, Yellow, Black, Green"
+                        rows="2"
+                    ></textarea>
+
+                    <small>
+                        Future-ல் புதிய colours-ஐ இங்கே add செய்யலாம்.
+                    </small>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+                <div class="form-group">
+
+                    <label for="designDescription">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="designDescription"
+                        placeholder="Enter paver block design details..."
+                        rows="4"
+                    ></textarea>
+
+                </div>
+
+
+                <!-- IMAGE UPLOAD -->
+                <div class="form-group">
+
+                    <label for="designImages">
+                        Upload Design Images
+                    </label>
+
+                    <input
+                        type="file"
+                        id="designImages"
+                        accept="image/*"
+                        multiple
+                    >
+
+                    <small>
+                        Multiple images select செய்யலாம்.
+                    </small>
+
+                </div>
+
+
+                <!-- IMAGE PREVIEW -->
+                <div id="imagePreview" class="image-preview">
+
+                </div>
+
+
+                <!-- PUBLISH -->
+                <div class="publish-box">
+
+                    <label class="publish-label">
+
+                        <input
+                            type="checkbox"
+                            id="publishDesign"
+                            checked
+                        >
+
+                        <span>
+                            Publish this design on customer website
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+                <div class="form-buttons">
+
+                    <button
+                        type="reset"
+                        class="reset-btn"
+                    >
+                        Clear Form
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="save-btn"
+                    >
+                        Save Paver Design
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- EXISTING DESIGNS -->
+        <section class="design-list-card">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Existing Paver Designs</h2>
+
+                    <p>
+                        Saved designs will appear here.
+                    </p>
+                </div>
+
+            </div>
+
+            <div id="paverDesignList">
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">🧱</div>
+
+                    <h3>No designs loaded yet</h3>
+
+                    <p>
+                        Paver designs will appear here after
+                        Firebase connection is completed.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="page-footer">
+
+            © 2026 Jai Anjaneya Hollow Blocks.
+            Owner Administration Panel.
+
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- PAVER DESIGN JAVASCRIPT -->
+<script type="module" src="paver-designs.js"></script>
+
+</body>
+</html>

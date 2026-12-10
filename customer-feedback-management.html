@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Management | Jai Anjaneya</title>
+
+    <link rel="stylesheet" href="customer-feedback-management.css">
+</head>
+
+<body>
+
+<div class="management-container">
+
+    <!-- HEADER -->
+    <header class="management-header">
+
+        <div class="brand">
+            <div class="brand-logo">JA</div>
+
+            <div>
+                <h2>JAI ANJANEYA</h2>
+                <p>BUILDING MATERIALS</p>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <a href="admin-dashboard.html" class="dashboard-btn">
+                ← Dashboard
+            </a>
+
+            <button type="button" id="logoutBtn">
+                Logout
+            </button>
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+    <main class="management-main">
+
+        <!-- PAGE TITLE -->
+        <section class="page-heading">
+
+            <div>
+                <span class="section-tag">BUSINESS MANAGEMENT</span>
+
+                <h1>Customer Feedback & Media</h1>
+
+                <p>
+                    Manage customer reviews, photos, videos and project memories.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="statistics-grid">
+
+            <div class="stat-card">
+                <span>All Content</span>
+                <h2 id="totalContent">0</h2>
+                <small>Total uploaded records</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Customer Feedback</span>
+                <h2 id="feedbackCount">0</h2>
+                <small>Customer reviews</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Photos</span>
+                <h2 id="photoCount">0</h2>
+                <small>Uploaded images</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Videos</span>
+                <h2 id="videoCount">0</h2>
+                <small>Uploaded videos</small>
+            </div>
+
+        </section>
+
+
+        <!-- ADD CONTENT -->
+        <section class="management-card">
+
+            <div class="card-heading">
+
+                <div>
+                    <span class="section-tag">CONTENT MANAGEMENT</span>
+
+                    <h2 id="formHeading">Add Customer Content</h2>
+
+                    <p>
+                        Add customer feedback, photographs and videos.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <form id="customerContentForm">
+
+                <!-- CONTENT TYPE -->
+                <div class="form-grid">
+
+                    <div class="form-field">
+
+                        <label for="contentType">
+                            Content Type *
+                        </label>
+
+                        <select id="contentType" required>
+
+                            <option value="feedback">
+                                Customer Feedback
+                            </option>
+
+                            <option value="media">
+                                Customer / Project Media
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- CATEGORY -->
+                    <div class="form-field">
+
+                        <label for="mediaCategory">
+                            Category *
+                        </label>
+
+                        <select id="mediaCategory" required>
+
+                            <option value="customer">
+                                Customer Experience
+                            </option>
+
+                            <option value="project">
+                                Completed Projects
+                            </option>
+
+                            <option value="manufacturing">
+                                Manufacturing Unit
+                            </option>
+
+                            <option value="company">
+                                Company Events & Moments
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- CUSTOMER NAME -->
+                    <div class="form-field" id="customerNameField">
+
+                        <label for="customerName">
+                            Customer Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="customerName"
+                            placeholder="Enter customer name">
+
+                    </div>
+
+
+                    <!-- TITLE -->
+                    <div class="form-field">
+
+                        <label for="contentTitle">
+                            Title *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="contentTitle"
+                            placeholder="Enter title"
+                            required>
+
+                    </div>
+
+
+                    <!-- RATING -->
+                    <div class="form-field" id="ratingField">
+
+                        <label for="customerRating">
+                            Customer Rating
+                        </label>
+
+                        <select id="customerRating">
+
+                            <option value="5">★★★★★ - 5 Stars</option>
+                            <option value="4">★★★★ - 4 Stars</option>
+                            <option value="3">★★★ - 3 Stars</option>
+                            <option value="2">★★ - 2 Stars</option>
+                            <option value="1">★ - 1 Star</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- DESCRIPTION -->
+                    <div class="form-field full-width">
+
+                        <label for="contentDescription">
+                            Feedback / Description
+                        </label>
+
+                        <textarea
+                            id="contentDescription"
+                            rows="5"
+                            placeholder="Write customer feedback or media description...">
+                        </textarea>
+
+                    </div>
+
+
+                    <!-- CUSTOMER PHOTO -->
+                    <div class="form-field" id="customerPhotoField">
+
+                        <label for="customerPhoto">
+                            Customer Photo
+                        </label>
+
+                        <input
+                            type="file"
+                            id="customerPhoto"
+                            accept="image/*">
+
+                        <small>
+                            Optional customer profile photograph.
+                        </small>
+
+                        <div id="customerPhotoPreview" class="upload-preview"></div>
+
+                    </div>
+
+
+                    <!-- MEDIA UPLOAD -->
+                    <div class="form-field">
+
+                        <label for="mediaFile">
+                            Upload Photo / Video
+                        </label>
+
+                        <input
+                            type="file"
+                            id="mediaFile"
+                            accept="image/*,video/*">
+
+                        <small>
+                            Upload customer photos, project images or videos.
+                        </small>
+
+                        <div id="mediaPreview" class="upload-preview"></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PUBLISH -->
+                <div class="publish-option">
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            id="contentPublished">
+
+                        Publish on Customer Website
+
+                    </label>
+
+                    <p>
+                        Unchecked content will remain as a draft.
+                    </p>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+                <div class="form-actions">
+
+                    <button
+                        type="submit"
+                        class="save-btn"
+                        id="saveContentBtn">
+
+                        Save Content
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        id="cancelEditBtn"
+                        style="display:none;">
+
+                        Cancel Edit
+
+                    </button>
+
+                </div>
+
+
+                <p id="statusMessage" class="status-message"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- ALL CONTENT -->
+        <section class="management-card">
+
+            <div class="card-heading">
+
+                <div>
+                    <h2>All Customer Content</h2>
+
+                    <p>
+                        View and manage uploaded customer content.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+            <div class="content-filters">
+
+                <input
+                    type="search"
+                    id="contentSearch"
+                    placeholder="Search customer content...">
+
+                <select id="contentTypeFilter">
+
+                    <option value="all">All Content</option>
+                    <option value="feedback">Customer Feedback</option>
+                    <option value="media">Customer Media</option>
+
+                </select>
+
+                <select id="contentStatusFilter">
+
+                    <option value="all">All Status</option>
+                    <option value="published">Published</option>
+                    <option value="draft">Draft</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- LOADING -->
+            <p id="loadingMessage">
+                Loading customer content...
+            </p>
+
+
+            <!-- CONTENT CARDS -->
+            <div id="customerContentGrid" class="customer-content-grid">
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="management-footer">
+
+        © 2026 Jai Anjaneya Hollow Block.
+        Customer Management System.
+
+    </footer>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script type="module" src="customer-feedback-management.js"></script>
+
+</body>
+</html>

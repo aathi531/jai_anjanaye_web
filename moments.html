@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Moments Management | Jai Anjaneya</title>
+
+    <link rel="stylesheet" href="moments.css">
+
+</head>
+<body>
+
+    <div class="moments-layout">
+
+        <!-- HEADER -->
+        <header class="moments-header">
+
+            <div class="moments-header-content">
+
+                <div>
+                    <h1>📸 Moments Management</h1>
+
+                    <p>
+                        Manage special memories of Jai Anjaneya
+                    </p>
+                </div>
+
+                <a href="admin-dashboard.html" class="dashboard-btn">
+                    ← Back to Dashboard
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- UPLOAD SECTION -->
+        <section class="moments-upload-section">
+
+            <h2>➕ Add New Moment</h2>
+
+            <p class="section-description">
+                Upload photos or videos of special events, celebrations,
+                manufacturing activities and memorable moments.
+            </p>
+
+            <form id="momentsForm">
+
+                <!-- TITLE -->
+                <label for="momentTitle">
+                    Moment Title
+                </label>
+
+                <input
+                    type="text"
+                    id="momentTitle"
+                    placeholder="Example: Ayudha Pooja Celebration"
+                    required
+                >
+
+
+                <!-- DESCRIPTION -->
+                <label for="momentDescription">
+                    Description
+                </label>
+
+                <textarea
+                    id="momentDescription"
+                    placeholder="Write about this moment..."
+                    rows="4"
+                ></textarea>
+
+
+                <!-- MEDIA FILE -->
+                <label for="momentFile">
+                    Select Photo or Video
+                </label>
+
+                <input
+                    type="file"
+                    id="momentFile"
+                    accept="image/*,video/*"
+                    required
+                >
+
+
+                <!-- UPLOAD BUTTON -->
+                <button type="submit" id="momentUploadBtn">
+                    📤 Upload Moment
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- UPLOADED MOMENTS -->
+        <section class="moments-list-section">
+
+            <div class="moments-list-heading">
+
+                <div>
+                    <h2>📷 Uploaded Moments</h2>
+
+                    <p>
+                        View, manage and delete uploaded moments.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- MOMENTS GRID -->
+            <div id="momentsList">
+
+                <p class="moments-loading">
+                    Loading moments...
+                </p>
+
+            </div>
+
+        </section>
+
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="moments.js"></script>
+
+</body>
+</html>

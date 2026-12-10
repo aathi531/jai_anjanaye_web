@@ -1,0 +1,310 @@
+
+/* =========================================
+   JAI ANJANEYA - MOMENTS MANAGEMENT
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f5f9;
+    color: #222;
+}
+
+.moments-layout {
+    width: 100%;
+    max-width: 1400px;
+    margin: auto;
+    padding: 25px;
+}
+
+/* HEADER */
+
+.moments-header {
+    background: #18243a;
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.moments-header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.moments-header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.moments-header p {
+    color: #cbd5e1;
+}
+
+.dashboard-btn {
+    display: inline-block;
+    text-decoration: none;
+    background: #f59e0b;
+    color: #111;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* UPLOAD SECTION */
+
+.moments-upload-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.moments-upload-section h2 {
+    margin-bottom: 12px;
+}
+
+.section-description {
+    color: #666;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+#momentsForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#momentsForm label {
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+#momentsForm input,
+#momentsForm textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5d9e2;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+#momentsForm input:focus,
+#momentsForm textarea:focus {
+    border-color: #f59e0b;
+}
+
+#momentsForm textarea {
+    resize: vertical;
+}
+
+#momentUploadBtn {
+    margin-top: 10px;
+    padding: 14px;
+    background: #f59e0b;
+    color: #111;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#momentUploadBtn:hover {
+    background: #e59400;
+}
+
+#momentUploadBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* UPLOADED MOMENTS */
+
+.moments-list-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.moments-list-heading {
+    margin-bottom: 20px;
+}
+
+.moments-list-heading h2 {
+    margin-bottom: 8px;
+}
+
+.moments-list-heading p {
+    color: #666;
+}
+
+/* THUMBNAIL GRID */
+
+#momentsList {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.moment-card {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: white;
+}
+
+.moment-media {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background: #eee;
+}
+
+.moment-media img,
+.moment-media video {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.moment-thumbnail {
+    cursor: zoom-in;
+}
+
+.moment-info {
+    padding: 15px;
+}
+
+.moment-info h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+    word-break: break-word;
+}
+
+.moment-info p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    word-break: break-word;
+}
+
+.delete-moment-btn {
+    width: 100%;
+    padding: 10px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.delete-moment-btn:hover {
+    background: #b91c1c;
+}
+
+/* IMAGE LIGHTBOX */
+
+.moments-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: rgba(0,0,0,0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.moments-lightbox img {
+    max-width: 95vw;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.moments-lightbox-close {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 45px;
+    color: white;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    #momentsList {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .moments-layout {
+        padding: 12px;
+    }
+
+    .moments-header {
+        padding: 18px;
+    }
+
+    .moments-header h1 {
+        font-size: 22px;
+    }
+
+    .moments-upload-section,
+    .moments-list-section {
+        padding: 15px;
+    }
+
+    #momentsList {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .moment-media,
+    .moment-media img,
+    .moment-media video {
+        height: 160px;
+    }
+
+    .moment-info {
+        padding: 10px;
+    }
+
+    .moment-info h3 {
+        font-size: 15px;
+    }
+
+    .moment-info p {
+        font-size: 13px;
+    }
+
+    .delete-moment-btn {
+        font-size: 12px;
+    }
+}

@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jai Anjaneya - Product Management</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fa;
+    color: #172337;
+}
+
+header {
+    background: #16345c;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header a, header button {
+    color: white;
+    background: transparent;
+    border: 1px solid white;
+    padding: 9px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #0000000c;
+    margin-bottom: 25px;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #16345c;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd4df;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.entry-card {
+    border: 1px solid #dce3ed;
+    padding: 18px;
+    border-radius: 9px;
+    margin: 15px 0;
+    background: #f9fbfd;
+}
+
+.entry-card h3 {
+    margin-bottom: 15px;
+    color: #254e7c;
+}
+
+button {
+    border: none;
+    border-radius: 7px;
+    padding: 11px 18px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.primary {
+    background: #16345c;
+    color: white;
+}
+
+.secondary {
+    background: #e7edf5;
+    color: #16345c;
+}
+
+.danger {
+    background: #ffe5e5;
+    color: #b42318;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 13px;
+    border-bottom: 1px solid #e5eaf0;
+    text-align: left;
+}
+
+th {
+    background: #f1f5f9;
+}
+
+.status {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+#cancelBtn {
+    display: none;
+}
+
+@media(max-width: 650px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .card {
+        padding: 17px;
+    }
+}
+
+/* FIX: SHOW IMAGE UPLOAD WHILE EDITING PRODUCTS */
+
+.entry-card .field.full {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-column: 1 / -1 !important;
+    visibility: visible !important;
+    overflow: visible !important;
+}
+
+.entry-card input[type="file"] {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 40px !important;
+    margin-top: 10px !important;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+}
+
+.entry-card .field.full label {
+    display: block !important;
+    visibility: visible !important;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2 style="color:white; margin:0;">Jai Anjaneya Admin</h2>
+    <div>
+        <a href="admin-dashboard.html">Dashboard</a>
+        <button id="logoutBtn">Logout</button>
+    </div>
+</header>
+
+<main class="container">
+
+<section class="card">
+    <h2 id="formTitle">Add New Product</h2>
+
+    <form id="productForm">
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Product Name</label>
+                <input
+                    type="text"
+                    id="productName"
+                    placeholder="Enter product name"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label>Category</label>
+                <select id="productCategory" required>
+                    <option value="">Select Category</option>
+                    <option value="Hollow Blocks">Hollow Blocks</option>
+                    <option value="Compound Walls">Compound Walls</option>
+                    <option value="Paver Blocks">Paver Blocks</option>
+                    <option value="jally">jally / Aggregate</option>
+                    <option value="Sand">Sand</option>
+                    <option value="Steel">Steel (TMT)</option>
+                    <option value="Cement">Cement</option>
+                    <option value="Septic Tanks">Septic Tanks</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="field full">
+            <label>Category Details</label>
+            <div id="categoryFields">
+                <p>Select a category to see its fields.</p>
+            </div>
+        </div>
+
+        <div class="field full">
+            <label>Product Entries</label>
+            <div id="entriesContainer"></div>
+
+            <button
+                type="button"
+                class="secondary"
+                id="addEntryBtn"
+            >
+                + Add Another Entry
+            </button>
+        </div>
+
+        <div class="field">
+            <label>Description</label>
+            <textarea
+                id="productDescription"
+                placeholder="Enter product description"
+                required
+            ></textarea>
+        </div>
+
+        <div class="field">
+            <label>
+                <input
+                    type="checkbox"
+                    id="productPublished"
+                    checked
+                    style="width:auto;"
+                >
+                Publish Product
+            </label>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="primary" id="saveBtn">
+                Save Product
+            </button>
+
+            <button
+                type="button"
+                class="secondary"
+                id="cancelBtn"
+            >
+                Cancel Edit
+            </button>
+        </div>
+
+        <p id="statusMessage" class="status"></p>
+
+    </form>
+</section>
+
+<section class="card">
+    <h2>All Products</h2>
+
+    <p id="loadingMessage">Loading products...</p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Product Name</th>
+                    <th>Category</th>
+                    <th>Entries</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="productTableBody"></tbody>
+        </table>
+    </div>
+</section>
+
+</main>
+
+<script type="module" src="products.js"></script>
+<script type="module" src="paver-designs.js"></script>
+</body>
+</html>

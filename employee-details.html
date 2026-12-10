@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Management | Jai Anjaneya</title>
+
+    <link rel="stylesheet" href="employee-details.css">
+</head>
+
+<body>
+
+    <div class="employee-container">
+
+        <!-- HEADER -->
+        <header class="employee-header">
+
+            <div>
+                <h1>👷 Employee Management</h1>
+                <p>JAI ANJANEYA – BUILDING MATERIALS</p>
+            </div>
+
+            <a href="admin-dashboard.html" class="back-btn">
+                ← Back to Dashboard
+            </a>
+
+        </header>
+
+
+        <!-- ADD EMPLOYEE FORM -->
+        <section class="employee-form-section">
+
+            <h2>➕ Add New Employee</h2>
+
+            <form id="employeeForm">
+
+                <div class="form-grid">
+
+                    <!-- PHOTO -->
+                    <div class="form-group">
+                        <label for="employeePhoto">Employee Photo</label>
+                        <input
+                            type="file"
+                            id="employeePhoto"
+                            accept="image/*"
+                            required
+                        >
+                    </div>
+
+                    <!-- NAME -->
+                    <div class="form-group">
+                        <label for="employeeName">Employee Name</label>
+                        <input
+                            type="text"
+                            id="employeeName"
+                            placeholder="Enter employee name"
+                            required
+                        >
+                    </div>
+
+                    <!-- AGE -->
+                    <div class="form-group">
+                        <label for="employeeAge">Age</label>
+                        <input
+                            type="number"
+                            id="employeeAge"
+                            placeholder="Enter age"
+                            min="18"
+                            max="100"
+                            required
+                        >
+                    </div>
+
+                    <!-- PHONE -->
+                    <div class="form-group">
+                        <label for="employeePhone">Phone Number</label>
+                        <input
+                            type="tel"
+                            id="employeePhone"
+                            placeholder="Enter phone number"
+                            required
+                        >
+                    </div>
+
+                    <!-- COMPANY -->
+                    <div class="form-group">
+                        <label for="employeeCompany">Company</label>
+                        <input
+                            type="text"
+                            id="employeeCompany"
+                            placeholder="Enter company name"
+                            required
+                        >
+                    </div>
+
+                    <!-- JOINING DATE -->
+                    <div class="form-group">
+                        <label for="joiningDate">Joining Date</label>
+                        <input
+                            type="date"
+                            id="joiningDate"
+                            required
+                        >
+                    </div>
+
+                    <!-- ADDRESS -->
+                    <div class="form-group full-width">
+                        <label for="employeeAddress">Employee Address</label>
+                        <textarea
+                            id="employeeAddress"
+                            rows="3"
+                            placeholder="Enter full address"
+                            required
+                        ></textarea>
+                    </div>
+
+                </div>
+
+
+                <!-- BONUS HISTORY -->
+                <div class="bonus-section">
+
+                    <h3>💰 Bonus History</h3>
+
+                    <p>
+                        Add bonus details for each year.
+                    </p>
+
+                    <div id="bonusContainer">
+
+                        <div class="bonus-row">
+
+                            <div class="form-group">
+                                <label>Bonus Year</label>
+                                <input
+                                    type="number"
+                                    class="bonus-year"
+                                    placeholder="2025"
+                                    min="2000"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label>Bonus Amount (₹)</label>
+                                <input
+                                    type="number"
+                                    class="bonus-amount"
+                                    placeholder="10000"
+                                    min="0"
+                                    step="0.01"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label>Bonus Date</label>
+                                <input
+                                    type="date"
+                                    class="bonus-date"
+                                    required
+                                >
+                            </div>
+
+                            <button
+                                type="button"
+                                class="remove-bonus-btn"
+                                disabled
+                            >
+                                Remove
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="addBonusBtn"
+                        class="add-bonus-btn"
+                    >
+                        + Add Another Year
+                    </button>
+
+                </div>
+
+
+                <!-- SUBMIT -->
+                <button
+                    type="submit"
+                    id="saveEmployeeBtn"
+                    class="save-employee-btn"
+                >
+                    💾 Save Employee Details
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- EMPLOYEE LIST -->
+        <section class="employee-list-section">
+
+            <h2>👥 Employee Records</h2>
+
+            <input
+                type="search"
+                id="employeeSearch"
+                placeholder="Search employee by name or phone..."
+            >
+
+            <div id="employeeList">
+
+                <p>Loading employee records...</p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="employee-details.js"></script>
+
+</body>
+</html>

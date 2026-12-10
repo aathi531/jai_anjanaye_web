@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compound Wall Designs | Jai Anjaneya</title>
+    <link rel="stylesheet" href="compound-designs.css">
+</head>
+<body>
+
+<div class="admin-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>Jai Anjaneya</h2>
+            <p>Owner Dashboard</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="products.html">Add Products</a>
+            <a href="compound-designs.html" class="active">
+                Compound Designs
+            </a>
+            <a href="#">Paver Designs</a>
+            <a href="#">Site Works</a>
+            <a href="#">3D Models</a>
+            <a href="#">Reports</a>
+            <a href="#">Customer Enquiries</a>
+            <a href="#">WhatsApp CRM</a>
+            <a href="#">Settings</a>
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div>
+                <h1>Compound Wall Designs</h1>
+                <p>Manage compound wall designs, sizes and images</p>
+            </div>
+
+            <a href="admin-dashboard.html" class="dashboard-btn">
+                ← Dashboard
+            </a>
+        </header>
+
+        <!-- HEIGHT FILTERS -->
+        <section class="height-section">
+
+            <h2>Select Compound Wall Height</h2>
+
+            <div class="height-buttons">
+
+                <button class="height-btn active" data-height="6">
+                    6 Feet
+                </button>
+
+                <button class="height-btn" data-height="8">
+                    8 Feet
+                </button>
+
+                <button class="height-btn" data-height="10">
+                    10 Feet
+                </button>
+
+                <button class="height-btn" data-height="12">
+                    12 Feet
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ADD DESIGN FORM -->
+        <section class="design-form-section">
+
+            <h2>Add New Compound Design</h2>
+
+            <form id="compoundDesignForm">
+
+                <div class="form-group">
+                    <label>Compound Wall Height</label>
+
+                    <select id="designHeight" required>
+                        <option value="6">6 Feet</option>
+                        <option value="8">8 Feet</option>
+                        <option value="10">10 Feet</option>
+                        <option value="12">12 Feet</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Design Name</label>
+
+                    <input
+                        type="text"
+                        id="designName"
+                        placeholder="Enter design name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Available Sizes</label>
+
+                    <input
+                        type="text"
+                        id="designSizes"
+                        placeholder="Example: 7x5, 8x5, 10x5"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Design Description</label>
+
+                    <textarea
+                        id="designDescription"
+                        placeholder="Enter design description"
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Design Images</label>
+
+                    <input
+                        type="file"
+                        id="designImages"
+                        accept="image/jpeg,image/png,image/webp"
+                        multiple
+                    >
+
+                    <p class="upload-info">
+                        Upload JPG, PNG or WebP images
+                    </p>
+                </div>
+
+                <div id="imagePreview" class="image-preview"></div>
+
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="publishDesign">
+                        Publish this design to customer website
+                    </label>
+                </div>
+
+                <button type="submit" class="save-btn">
+                    Save Compound Design
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- EXISTING DESIGNS -->
+        <section class="existing-designs-section">
+
+            <div class="section-heading">
+                <h2>Existing Designs</h2>
+            </div>
+
+            <div id="compoundDesignList" class="design-grid">
+
+                <div class="empty-state">
+                    <h3>No designs added yet</h3>
+                    <p>Compound designs will appear here.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script type="module" src="compound-designs.js"></script>
+
+</body>
+</html>

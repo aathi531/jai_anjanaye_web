@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery Management | Jai Anjaneya</title>
+
+    <link rel="stylesheet" href="gallery-management.css">
+</head>
+<body>
+
+<div class="gallery-layout">
+
+    <header class="gallery-header">
+        <h1>📸 Gallery Management</h1>
+        <p>Upload photos and videos for your customers</p>
+        <a href="admin-dashboard.html" class="dashboard-btn">
+            ← Back to Dashboard
+        </a>
+    </header>
+
+    <section class="upload-section">
+
+        <h2>Upload New Media</h2>
+
+        <form id="galleryForm">
+
+            <label>Media Title</label>
+            <input type="text" id="mediaTitle"
+                   placeholder="Example: Hollow Block Manufacturing"
+                   required>
+
+            <label>Description</label>
+            <textarea id="mediaDescription"
+                      placeholder="Enter description"></textarea>
+
+            <label>Select Image or Video</label>
+            <input type="file" id="mediaFile"
+                   accept="image/*,video/*" required>
+
+            <button type="submit" id="uploadBtn">
+                Upload to Gallery
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="gallery-list-section">
+
+        <h2>Uploaded Gallery</h2>
+
+        <div id="galleryList">
+            <p>Loading gallery...</p>
+        </div>
+
+    </section>
+
+</div>
+
+<script type="module" src="gallery-management.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Owner Dashboard | Jai Anjaneya</title>
+
+    <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">JA</div>
+
+            <div class="brand-info">
+                <h2>JAI ANJANEYA</h2>
+                <p>BUILDING MATERIALS</p>
+            </div>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="sidebar-menu">
+
+            <a href="admin-dashboard.html" class="active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="products.html">
+                <span>＋</span> Add Products
+            </a>
+
+            <a href="compound-designs.html">
+                <span>▤</span> Compound Designs and Gallery
+            </a>
+
+            <a href="./paver-designs.html" class="paver-menu-btn">
+    <span>▧</span> Paver Block Designs and Gallery
+</a>
+<a href="gallery-management.html" class="sidebar-link">
+    <i class="fas fa-photo-video"></i>
+    <span>Gallery</span>
+</a>
+            <!-- MOMENTS -->
+            <a href="moments.html">
+                <span>📸</span> Moments
+            </a>
+
+            <!-- EMPLOYEE DETAILS -->
+            <a href="employee-details.html">
+                <span>👷</span> Employee Details
+            </a>
+
+            <a href="3d-management.html">
+    <span>◇</span> 3D Model Management
+    
+</a>
+<a href="customer-feedback-management.html">
+    <span>★</span> Customer Feedback & Media
+</a>
+            <!-- BUSINESS -->
+            <div class="menu-label">BUSINESS</div>
+
+            <a href="#">
+                <span>▥</span> Reports
+            </a>
+
+            <a href="#">
+                <span>♧</span> Customer Enquiries
+            </a>
+
+            <a href="#">
+                <span>◉</span> WhatsApp CRM
+            </a>
+
+            <a href="#">
+                <span>⚙</span> Company Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="support-card">
+                <div class="support-icon">?</div>
+
+                <h4>Need Help?</h4>
+
+                <p>
+                    Manage your business website easily.
+                </p>
+            </div>
+
+            <a href="jai.html" class="logout-link">
+                <span>↪</span> Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="top-header">
+
+            <div class="header-left">
+                <h1>Dashboard Overview</h1>
+
+                <p>
+                    Welcome back! Here's what's happening with your business.
+                </p>
+            </div>
+
+            <div class="header-right">
+
+                <button class="website-btn"
+                    onclick="window.open('jai.html','_blank')">
+
+                    ↗ View Website
+
+                </button>
+
+                <div class="owner-profile">
+
+                    <div class="profile-avatar">O</div>
+
+                    <div class="profile-details">
+                        <strong>Owner</strong>
+                        <small>Administrator</small>
+                    </div>
+
+                    <span class="profile-arrow">⌄</span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME BANNER -->
+        <section class="welcome-banner">
+
+            <div>
+
+                <span class="welcome-label">
+                    BUSINESS OVERVIEW
+                </span>
+
+                <h2>Jai Anjaneya Hollow Blocks</h2>
+
+                <p>
+                    Manage products, compound designs, paver designs,
+                    moments, employee details and 3D models
+                    from one place.
+                </p>
+
+            </div>
+
+            <div class="welcome-icon">🏗️</div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon blue">▣</div>
+                    <span class="stat-tag">Products</span>
+                </div>
+
+                <h2>0</h2>
+                <p>Total Products</p>
+                <small>Website product collection</small>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon orange">▤</div>
+                    <span class="stat-tag">Compound</span>
+                </div>
+
+                <h2>0</h2>
+                <p>Compound Designs</p>
+                <small>Compound wall design collection</small>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon purple">▧</div>
+                    <span class="stat-tag">Paver Blocks</span>
+                </div>
+
+                <h2>0</h2>
+                <p>Paver Designs</p>
+                <small>Paver block design collection</small>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon green">◇</div>
+                    <span class="stat-tag">3D Models</span>
+                </div>
+
+                <h2 id="dashboard3DModelCount">0</h2>
+<p>3D Models</p>
+                <small>Published 3D models</small>
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+        <section class="section-card">
+
+            <div class="section-header">
+
+                <div>
+                    <h3>Quick Actions</h3>
+                    <p>Manage your business content quickly</p>
+                </div>
+
+            </div>
+
+
+            <div class="quick-actions">
+
+                <!-- PRODUCT -->
+           <button class="action-card"
+    onclick="window.location.href='3d-management.html'">
+
+                    <div class="action-icon blue">＋</div>
+
+                    <strong>Add New Product</strong>
+
+                    <small>
+                        Add and manage products
+                    </small>
+
+                </button>
+
+
+                <!-- COMPOUND -->
+                <button class="action-card"
+                    onclick="window.location.href='compound-designs.html'">
+
+                    <div class="action-icon orange">▤</div>
+
+                    <strong>Compound Designs</strong>
+
+                    <small>
+                        Manage compound wall designs
+                    </small>
+
+                </button>
+
+
+                <!-- PAVER -->
+                <button class="action-card"
+                    onclick="window.location.href='paver-designs.html'">
+
+                    <div class="action-icon purple">▧</div>
+
+                    <strong>Add Paver Design</strong>
+
+                    <small>
+                        Upload paver block designs
+                    </small>
+
+                </button>
+
+
+                <!-- MOMENTS -->
+                <button class="action-card"
+                    onclick="window.location.href='moments.html'">
+
+                    <div class="action-icon green">📸</div>
+
+                    <strong>Add Moments</strong>
+
+                    <small>
+                        Upload company photos and memories
+                    </small>
+
+                </button>
+
+
+                <!-- EMPLOYEE -->
+                <button class="action-card"
+                    onclick="window.location.href='employee-details.html'">
+
+                    <div class="action-icon blue">👷</div>
+
+                    <strong>Employee Details</strong>
+
+                    <small>
+                        Add and manage employee information
+                    </small>
+
+                </button>
+
+
+                <!-- 3D MODEL -->
+                <button class="action-card"
+                    onclick="window.location.href='#'">
+
+                    <div class="action-icon green">◇</div>
+
+                    <strong>Add 3D Model</strong>
+
+                    <small>
+                        Upload and manage 3D models
+                    </small>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOTTOM CONTENT -->
+        <section class="bottom-grid">
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <div>
+                        <h3>Recent Customer Enquiries</h3>
+
+                        <p>
+                            Latest messages from your customers
+                        </p>
+                    </div>
+
+                    <a href="#" class="view-all">
+                        View All →
+                    </a>
+
+                </div>
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">✉</div>
+
+                    <h4>No enquiries yet</h4>
+
+                    <p>
+                        Customer enquiries will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="section-card">
+
+                <div class="section-header">
+
+                    <div>
+                        <h3>Recent Activity</h3>
+
+                        <p>
+                            Dashboard activity overview
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">◷</div>
+
+                    <h4>No recent activity</h4>
+
+                    <p>
+                        Your admin activities will be displayed here.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+
+            <p>
+                © 2026 Jai Anjaneya Hollow Blocks.
+                Owner Administration Panel.
+            </p>
+
+            <span>Made for your business</span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- KEEP OWNER AUTHENTICATION -->
+<script type="module" src="admin-dashboard-auth.js"></script>
+<script type="module" src="admin-dashboard-3d.js"></script>
+
+</body>
+</html>
