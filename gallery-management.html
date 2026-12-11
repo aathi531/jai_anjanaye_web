@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,46 +14,66 @@
     <header class="gallery-header">
         <h1>📸 Gallery Management</h1>
         <p>Upload photos and videos for your customers</p>
+
         <a href="admin-dashboard.html" class="dashboard-btn">
             ← Back to Dashboard
         </a>
     </header>
 
     <section class="upload-section">
-
         <h2>Upload New Media</h2>
 
         <form id="galleryForm">
 
-            <label>Media Title</label>
-            <input type="text" id="mediaTitle"
-                   placeholder="Example: Hollow Block Manufacturing"
-                   required>
+            <label for="mediaTitle">Media Title</label>
+            <input
+                type="text"
+                id="mediaTitle"
+                placeholder="Example: Hollow Block Manufacturing"
+                required
+            >
 
-            <label>Description</label>
-            <textarea id="mediaDescription"
-                      placeholder="Enter description"></textarea>
+            <label for="mediaDescription">Description</label>
+            <textarea
+                id="mediaDescription"
+                placeholder="Enter description"
+            ></textarea>
 
-            <label>Select Image or Video</label>
-            <input type="file" id="mediaFile"
-                   accept="image/*,video/*" required>
+            <label for="mediaFile">
+                Select Images or Videos (Multiple files allowed)
+            </label>
+
+            <input
+                type="file"
+                id="mediaFile"
+                accept="image/*,video/*"
+                multiple
+                required
+            >
+
+            <p class="file-help">
+                Tip: Hold Ctrl to select multiple files, or Shift to select a range.
+            </p>
+
+            <div
+                id="galleryPreview"
+                class="selected-media-preview"
+                aria-live="polite"
+            ></div>
 
             <button type="submit" id="uploadBtn">
                 Upload to Gallery
             </button>
 
         </form>
-
     </section>
 
     <section class="gallery-list-section">
-
         <h2>Uploaded Gallery</h2>
 
         <div id="galleryList">
             <p>Loading gallery...</p>
         </div>
-
     </section>
 
 </div>
